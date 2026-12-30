@@ -1,20 +1,24 @@
 process.stdout.write("\x1b]2;EryXenX Ultra Edition\x07");
+
 function decode(_0x3eea0c) {
   _0x3eea0c = Buffer.from(_0x3eea0c, 'hex').toString('utf-8');
   _0x3eea0c = Buffer.from(_0x3eea0c, "hex").toString('utf-8');
   _0x3eea0c = Buffer.from(_0x3eea0c, "base64").toString("utf-8");
   return _0x3eea0c;
 }
+
 const gradient = require('gradient-string');
 const axios = require("axios");
 const path = require('path');
 const readline = require('readline');
 const fs = require("fs-extra");
 const toptp = require("totp-generator");
-const login = defaultRequire ("dhoner-fca");
+// ✅ dhoner-fca লোড করা হয়েছে
+const login = defaultRequire("dhoner-fca");
 const qr = new (require("qrcode-reader"))();
 const Canvas = require('canvas');
 const https = require('https');
+
 async function getName(_0x5db5ea) {
   try {
     const _0x48573d = await axios.post('https://www.facebook.com/api/graphql/?q=' + ('node(' + _0x5db5ea + "){name}"));
@@ -23,6 +27,7 @@ async function getName(_0x5db5ea) {
     return null;
   }
 }
+
 function compareVersion(_0x4542d3, _0x3e334e) {
   const _0x4a41a6 = _0x4542d3.split('.');
   const _0x44dbec = _0x3e334e.split('.');
@@ -36,19 +41,23 @@ function compareVersion(_0x4542d3, _0x3e334e) {
   }
   return 0x0;
 }
+
 const {
   writeFileSync,
   readFileSync,
   existsSync,
   watch
 } = require("fs-extra");
+
 const handlerWhenListenHasError = require("./handlerWhenListenHasError.js");
 const checkLiveCookie = require("./checkLiveCookie.js");
 const { buildHumanizeOptions, applyHumanizerToApi, applyHumanizerDetectors } = require("./humanizerOptions.js");
+
 const {
   callbackListenTime,
   storage5Message
 } = global.GoatBot;
+
 const {
   log,
   logColor,
@@ -60,8 +69,10 @@ const {
   colors,
   randomString
 } = global.utils;
+
 const sleep = _0x2df535 => new Promise(_0x5d65c9 => setTimeout(_0x5d65c9, _0x2df535));
 const currentVersion = require(process.cwd() + "/package.json").version;
+
 function centerText(_0x4f9e3a, _0x5dd3db) {
   const _0x127cd5 = process.stdout.columns;
   const _0x1bd1ec = Math.floor((_0x127cd5 - (_0x5dd3db || _0x4f9e3a.length)) / 0x2);
@@ -69,15 +80,24 @@ function centerText(_0x4f9e3a, _0x5dd3db) {
   const _0x46b4da = " ".repeat(_0x1bd1ec > 0x0 ? _0x1bd1ec : 0x0) + _0x4f9e3a + " ".repeat(_0x55e74f > 0x0 ? _0x55e74f : 0x0);
   console.log(_0x46b4da);
 }
-const titles = [["██████╗  ██████╗  █████╗ ████████╗    ██╗   ██╗██████╗", "██╔════╝ ██╔═══██╗██╔══██╗╚══██╔══╝    ██║   ██║╚════██╗", "██║  ███╗██║   ██║███████║   ██║       ██║   ██║ █████╔╝", "██║   ██║██║   ██║██╔══██║   ██║       ╚██╗ ██╔╝██╔═══╝", "╚██████╔╝╚██████╔╝██║  ██║   ██║        ╚████╔╝ ███████╗", "╚═════╝  ╚═════╝ ╚═╝  ╚═╝   ╚═╝         ╚═══╝  ╚══════╝"], ["█▀▀ █▀█ ▄▀█ ▀█▀  █▄▄ █▀█ ▀█▀  █░█ ▀█", "█▄█ █▄█ █▀█ ░█░  █▄█ █▄█ ░█░  ▀▄▀ █▄"], ["G O A T B O T  V 2 @" + currentVersion], ["GOATBOT V2"]];
+
+const titles = [
+  ["██████╗  ██████╗  █████╗ ████████╗    ██╗   ██╗██████╗", "██╔════╝ ██╔═══██╗██╔══██╗╚══██╔══╝    ██║   ██║╚════██╗", "██║  ███╗██║   ██║███████║   ██║       ██║   ██║ █████╔╝", "██║   ██║██║   ██║██╔══██║   ██║       ╚██╗ ██╔╝██╔═══╝", "╚██████╔╝╚██████╔╝██║  ██║   ██║        ╚████╔╝ ███████╗", "╚═════╝  ╚═════╝ ╚═╝  ╚═╝   ╚═╝         ╚═══╝  ╚══════╝"],
+  ["█▀▀ █▀█ ▄▀█ ▀█▀  █▄▄ █▀█ ▀█▀  █░█ ▀█", "█▄█ █▄█ █▀█ ░█░  █▄█ █▄█ ░█░  ▀▄▀ █▄"],
+  ["G O A T B O T  V 2 @" + currentVersion],
+  ["GOATBOT V2"]
+];
+
 const maxWidth = process.stdout.columns;
 const title = maxWidth > 0x3a ? titles[0x0] : maxWidth > 0x24 ? titles[0x1] : maxWidth > 0x1a ? titles[0x2] : titles[0x3];
 console.log(gradient("#f5af19", "#f12711")(createLine(null, true)));
 console.log();
+
 for (const text of title) {
   const textColor = gradient("#FA8BFF", "#2BD2FF", "#2BFF88")(text);
   centerText(textColor, text.length);
 }
+
 let subTitle = "GoatBot V2@" + currentVersion + "- Powered by MOHAMMAD AKASH";
 const subTitleArray = [];
 if (subTitle.length > maxWidth) {
@@ -89,29 +109,29 @@ if (subTitle.length > maxWidth) {
   }
   if (subTitle) {
     subTitleArray.push(subTitle);
-  } else {
-    '';
   }
 } else {
   subTitleArray.push(subTitle);
 }
+
 for (const t of subTitleArray) {
   const textColor2 = gradient("#9F98E8", '#AFF6CF')(t);
   centerText(textColor2, t.length);
 }
+
 centerText(gradient('#9F98E8', "#AFF6CF")("Created by NTKhang with ♡"), "Created by NTKhang with ♡".length);
 centerText(gradient('#9F98E8', '#AFF6CF')("Source code: https://github.com/ntkhang03/Goat-Bot-V2"), "Source code: https://github.com/ntkhang03/Goat-Bot-V2".length);
 centerText(gradient("#f5af19", '#f12711')("ALL VERSIONS NOT RELEASED HERE ARE FAKE"), "ALL VERSIONS NOT RELEASED HERE ARE FAKE".length);
-// process.stdout.columns is undefined when output is piped to a file, which
-// made every banner separator collapse to a single character. These are plain
-// functions so they are hoisted and safe to call from createLine() above.
+
 function consoleColumns() {
   return process.stdout.columns || 0x32;
 }
+
 let widthConsole = consoleColumns();
 if (widthConsole > 0x32) {
   widthConsole = 0x32;
 }
+
 function createLine(_0x5e1f50, _0x5cc2b7 = false) {
   if (!_0x5e1f50) {
     return Array(_0x5cc2b7 ? consoleColumns() : widthConsole).fill('─').join('');
@@ -127,6 +147,7 @@ function createLine(_0x5e1f50, _0x5cc2b7 = false) {
     return _0x2f4f8d + _0x5e1f50 + _0x2f4f8d;
   }
 }
+
 const character = createLine();
 const clearLines = _0x10f8dc => {
   for (let _0x592406 = 0x0; _0x592406 < _0x10f8dc; _0x592406++) {
@@ -137,6 +158,7 @@ const clearLines = _0x10f8dc => {
   process.stdout.cursorTo(0x0);
   process.stdout.write('');
 };
+
 async function input(_0x4a72d0, _0x162445 = false) {
   const _0x23ca98 = readline.createInterface({
     'input': process.stdin,
@@ -157,6 +179,7 @@ async function input(_0x4a72d0, _0x162445 = false) {
     _0x382484(_0x38f0b6);
   }));
 }
+
 qr.readQrCode = async function (_0x522919) {
   const _0x24bdb4 = await Canvas.loadImage(_0x522919);
   const _0x29fe3 = Canvas.createCanvas(_0x24bdb4.width, _0x24bdb4.height);
@@ -173,12 +196,10 @@ qr.readQrCode = async function (_0x522919) {
   qr.decode(_0x3fdef8);
   return _0x88097b.result;
 };
-const {
-  dirAccount
-} = global.client;
-const {
-  facebookAccount
-} = global.GoatBot.config;
+
+const { dirAccount } = global.client;
+const { facebookAccount } = global.GoatBot.config;
+
 function responseUptimeSuccess(_0x3615f6, _0x4d08e7) {
   _0x4d08e7.type('json').send({
     'status': "success",
@@ -186,6 +207,7 @@ function responseUptimeSuccess(_0x3615f6, _0x4d08e7) {
     'unit': "seconds"
   });
 }
+
 function responseUptimeError(_0x1034fb, _0x505b51) {
   _0x505b51.status(0x1f4).type("json").send({
     'status': "error",
@@ -193,22 +215,27 @@ function responseUptimeError(_0x1034fb, _0x505b51) {
     'statusAccountBot': global.statusAccountBot
   });
 }
+
 function checkAndTrimString(_0x3bf5d3) {
   if (typeof _0x3bf5d3 == "string") {
     return _0x3bf5d3.trim();
   }
   return _0x3bf5d3;
 }
+
 function filterKeysAppState(_0x46da08) {
   return _0x46da08.filter(_0x38ff82 => ['c_user', 'xs', "datr", 'fr', 'sb', "i_user"].includes(_0x38ff82.key));
 }
+
 global.responseUptimeCurrent = responseUptimeSuccess;
 global.responseUptimeSuccess = responseUptimeSuccess;
 global.responseUptimeError = responseUptimeError;
 global.statusAccountBot = "good";
+
 let changeFbStateByCode = false;
 let latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 let dashBoardIsRunning = false;
+
 async function getAppStateFromEmail(_0x339f3a = {
   '_start': () => {},
   '_stop': () => {}
@@ -311,12 +338,14 @@ async function getAppStateFromEmail(_0x339f3a = {
   writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 0x2));
   return _0x420472;
 }
+
 function isNetScapeCookie(_0x110258) {
   if (typeof _0x110258 !== "string") {
     return false;
   }
   return /(.+)\t(1|TRUE|true)\t([\w\/.-]*)\t(1|TRUE|true)\t\d+\t([\w-]+)\t(.+)/i.test(_0x110258);
 }
+
 function netScapeToCookies(_0x3d2eb6) {
   const _0xb53f9b = [];
   const _0x4b835e = _0x3d2eb6.split("\n");
@@ -341,6 +370,7 @@ function netScapeToCookies(_0x3d2eb6) {
   });
   return _0xb53f9b;
 }
+
 function pushI_user(_0x27d1ca, _0x3d40fc) {
   _0x27d1ca.push({
     'key': "i_user",
@@ -353,6 +383,7 @@ function pushI_user(_0x27d1ca, _0x3d40fc) {
   });
   return _0x27d1ca;
 }
+
 let spin;
 async function getAppStateToLogin(_0x33ba3a) {
   let _0x3719a4 = [];
@@ -448,10 +479,7 @@ async function getAppStateToLogin(_0x33ba3a) {
     if (spin) {
       spin._stop();
     }
-    let {
-      email: _0x528bea,
-      password: _0x2fbc01
-    } = facebookAccount;
+    let { email: _0x528bea, password: _0x2fbc01 } = facebookAccount;
     if (_0x4c2d7a.name === "TOKEN_ERROR") {
       log.err("LOGIN FACEBOOK", getText("login", "tokenError", colors.green("EAAAA..."), colors.green(dirAccount)));
     } else if (_0x4c2d7a.name === 'COOKIE_INVALID') {
@@ -473,26 +501,22 @@ async function getAppStateToLogin(_0x33ba3a) {
         _0x22c297.input.on("keypress", (_0x15dbb1, _0x3a59be) => {
           if (_0x3a59be.name === 'up') {
             _0x58f797 = (_0x58f797 - 0x1 + _0x445342.length) % _0x445342.length;
-          } else {
-            if (_0x3a59be.name === "down") {
-              _0x58f797 = (_0x58f797 + 0x1) % _0x445342.length;
-            } else {
-              if (!isNaN(_0x3a59be.name)) {
-                const _0x22e51c = parseInt(_0x3a59be.name);
-                if (_0x22e51c >= 0x0 && _0x22e51c <= _0x445342.length) {
-                  _0x58f797 = _0x22e51c - 0x1;
-                }
-                process.stdout.write("[1D");
-              } else if (_0x3a59be.name === "enter" || _0x3a59be.name === "return") {
-                _0x22c297.input.removeAllListeners("keypress");
-                _0x22c297.close();
-                clearLines(_0x445342.length + 0x1);
-                _0x30dc65();
-                _0x528177();
-              } else {
-                process.stdout.write("[1D");
-              }
+          } else if (_0x3a59be.name === "down") {
+            _0x58f797 = (_0x58f797 + 0x1) % _0x445342.length;
+          } else if (!isNaN(_0x3a59be.name)) {
+            const _0x22e51c = parseInt(_0x3a59be.name);
+            if (_0x22e51c >= 0x0 && _0x22e51c <= _0x445342.length) {
+              _0x58f797 = _0x22e51c - 0x1;
             }
+            process.stdout.write("[1D");
+          } else if (_0x3a59be.name === "enter" || _0x3a59be.name === "return") {
+            _0x22c297.input.removeAllListeners("keypress");
+            _0x22c297.close();
+            clearLines(_0x445342.length + 0x1);
+            _0x30dc65();
+            _0x528177();
+          } else {
+            process.stdout.write("[1D");
           }
           clearLines(_0x445342.length);
           _0x30dc65();
@@ -510,19 +534,15 @@ async function getAppStateToLogin(_0x33ba3a) {
         facebookAccount.password = _0x2fbc01 || '';
         facebookAccount["2FASecret"] = _0x28525a || '';
         writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 0x2));
+      } else if (_0x58f797 == 0x1) {
+        const _0x1b2091 = await input(getText("login", "inputToken") + " ");
+        writeFileSync(global.client.dirAccount, _0x1b2091);
+      } else if (_0x58f797 == 0x2) {
+        const _0x299455 = await input(getText("login", "inputCookieString") + " ");
+        writeFileSync(global.client.dirAccount, _0x299455);
       } else {
-        if (_0x58f797 == 0x1) {
-          const _0x1b2091 = await input(getText("login", "inputToken") + " ");
-          writeFileSync(global.client.dirAccount, _0x1b2091);
-        } else {
-          if (_0x58f797 == 0x2) {
-            const _0x299455 = await input(getText("login", "inputCookieString") + " ");
-            writeFileSync(global.client.dirAccount, _0x299455);
-          } else {
-            const _0x5e3c4d = await input(getText("login", "inputCookieArray") + " ");
-            writeFileSync(global.client.dirAccount, JSON.stringify(JSON.parse(_0x5e3c4d), null, 0x2));
-          }
-        }
+        const _0x5e3c4d = await input(getText("login", "inputCookieArray") + " ");
+        writeFileSync(global.client.dirAccount, JSON.stringify(JSON.parse(_0x5e3c4d), null, 0x2));
       }
       return await getAppStateToLogin();
     }
@@ -541,6 +561,7 @@ async function getAppStateToLogin(_0x33ba3a) {
   }
   return _0x3719a4;
 }
+
 function stopListening(_0x14a2f7) {
   _0x14a2f7 = _0x14a2f7 || Object.keys(callbackListenTime).pop();
   return new Promise(_0x557283 => {
@@ -554,6 +575,7 @@ function stopListening(_0x14a2f7) {
     }
   });
 }
+
 async function startBot(_0x3cad9e) {
   console.log(colors.hex("#f5ab00")(createLine("START LOGGING IN", true)));
   const _0x3b1314 = require("../../package.json").version;
@@ -561,16 +583,23 @@ async function startBot(_0x3cad9e) {
     await stopListening();
   }
   log.info("LOGIN FACEBOOK", getText("login", "currentlyLogged"));
-  const fcaVersion = (() => { try { return JSON.parse(require("fs").readFileSync(require.resolve("@eryxenxdev/fca-v2").replace(/index\.js$/, "package.json"), "utf8")).version; } catch { return "unknown"; } })();
-  log.info("FCA", `@eryxenxdev/fca-v2 v${fcaVersion}`);
+
+  // ✅ dhoner-fca ভার্সন ডিটেকশন আপডেট করা হয়েছে
+  const fcaVersion = (() => {
+    try {
+      return JSON.parse(require("fs").readFileSync(require.resolve("dhoner-fca").replace(/index\.js$/, "package.json"), "utf8")).version;
+    } catch {
+      return "unknown";
+    }
+  })();
+  log.info("FCA", `dhoner-fca v${fcaVersion}`);
+
   try {
     var _0x41cca2 = path.join(process.cwd(), "account.txt");
     var _0x11ae53 = fs.readFileSync(_0x41cca2, 'utf8');
     var _0x372cb5 = JSON.parse(_0x11ae53);
     log.success("APPSTATE", "Appstate Verified Successfully.");
   } catch (e) {
-    // A fresh clone ships account.txt holding placeholder text, so "not found"
-    // would be misleading: the file is right there, it just has no cookies yet.
     const where = path.join(process.cwd(), "account.txt");
     if (e instanceof SyntaxError) {
       log.warn("APPSTATE", `No cookies yet. Open ${where} and replace the placeholder text with your Facebook cookie JSON.`);
@@ -581,6 +610,7 @@ async function startBot(_0x3cad9e) {
     }
     return;
   }
+
   changeFbStateByCode = true;
   (function _0x3592ba(_0x812929) {
     global.GoatBot.commands = new Map();
@@ -596,6 +626,8 @@ async function startBot(_0x3cad9e) {
       pushI_user(_0x812929, facebookAccount.i_user);
     }
     let _0x54729a = false;
+
+    // ✅ dhoner-fca দিয়ে লগইন
     login({
       'appState': _0x812929
     }, Object.assign({}, global.GoatBot.config.optionsFca, {
@@ -609,7 +641,7 @@ async function startBot(_0x3cad9e) {
       global.GoatBot.botID = _0x4d5048.getCurrentUserID();
       log.info("LOGIN FACEBOOK", getText("login", 'loginSuccess'));
 
-      // ✅ sessionGuard — appstate corruption ও silent logout থেকে protect
+      // ✅ sessionGuard (যদি dhoner-fca সাপোর্ট করে)
       try {
         if (typeof _0x4d5048.sessionGuard === "function") {
           const accountPath = path.join(process.cwd(), "account.txt");
@@ -623,14 +655,6 @@ async function startBot(_0x3cad9e) {
         log.warn("SESSION GUARD", "Could not start: " + (sgErr.message || sgErr));
       }
 
-      // ✅ E2EE — auto-connected inside @eryxenxdev/fca-v2 (loginHelper.js) already;
-      // calling connectE2EE() again here would open a second, redundant
-      // connection on the same bridge and can race with the listener that
-      // @eryxenxdev/fca-v2 already wired into api.listenMqtt. Nothing to do here.
-      if (_0x4d5048.e2ee && typeof _0x4d5048.e2ee.isConnected === "function") {
-        log.info("E2EE", _0x4d5048.e2ee.isConnected() ? "Signal Protocol connected" : "Not connected yet (non-fatal)");
-      }
-
       let _0x70f374 = false;
       global.botID = _0x4d5048.getCurrentUserID();
       {
@@ -639,12 +663,14 @@ async function startBot(_0x3cad9e) {
         console.log("\n  \x1b[90m┌─\x1b[0m \x1b[1;33mBOT INFO\x1b[0m \x1b[90m" + "─".repeat(30) + "\x1b[0m");
         row("Node", process.version);
         row("Version", _0x3b1314);
+        row("FCA", "dhoner-fca v" + fcaVersion);
         row("Bot ID", global.botID + (botName ? "  (" + botName + ")" : ""));
         row("Prefix", global.GoatBot.config.prefix);
         row("Language", global.GoatBot.config.language);
         row("Nickname", global.GoatBot.config.nickNameBot || "GOAT BOT");
         console.log("  \x1b[90m└" + "─".repeat(42) + "\x1b[0m\n");
       }
+
       let _0xe3d6c8 = {};
       try {
         const _0x22b9f2 = await axios.get('https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2-Gban/master/gban.json');
@@ -682,6 +708,7 @@ async function startBot(_0x3cad9e) {
       } catch (_0x4a5348) {
         log.warn("GBAN", "Cannot check GBAN list (network error), continuing anyway...");
       }
+
       let _0x4d48d2 = '';
       try {
         const _0x4c818f = await axios.get("https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2-Gban/master/notification.txt");
@@ -689,10 +716,12 @@ async function startBot(_0x3cad9e) {
       } catch (_0x106e88) {
         log.warn('ERROR', "Can't get notifications data, continuing anyway...");
       }
+
       if (_0x70f374 == true) {
         log.err("GBAN", getText("login", "youAreBanned"));
         process.exit();
       }
+
       const {
         threadModel: _0xedf862,
         userModel: _0x5c414a,
@@ -704,6 +733,7 @@ async function startBot(_0x3cad9e) {
         globalData: _0x2a1319,
         sequelize: _0x2b4590
       } = await require(process.env.NODE_ENV === 'development' ? "./loadData.dev.js" : "./loadData.js")(_0x4d5048, createLine);
+
       await require('../custom.js')({
         'api': _0x4d5048,
         'threadModel': _0xedf862,
@@ -716,7 +746,9 @@ async function startBot(_0x3cad9e) {
         'globalData': _0x2a1319,
         'getText': getText
       });
+
       await require(process.env.NODE_ENV === "development" ? "./loadScripts.dev.js" : "./loadScripts.js")(_0x4d5048, _0xedf862, _0x5c414a, _0x1f9059, _0x366d79, _0x3b31e7, _0x84ef91, _0x59866b, _0x2a1319, createLine);
+
       if (global.GoatBot.config.autoLoadScripts?.["enable"] == true) {
         const _0x4552cb = global.GoatBot.config.autoLoadScripts.ignoreCmds?.["replace"](/[ ,]+/g, " ")["trim"]()["split"](" ") || [];
         const _0x238612 = global.GoatBot.config.autoLoadScripts.ignoreEvents?.["replace"](/[ ,]+/g, " ")["trim"]()['split'](" ") || [];
@@ -773,6 +805,7 @@ async function startBot(_0x3cad9e) {
           }
         });
       }
+
       if (global.GoatBot.config.dashBoard?.['enable'] == true && dashBoardIsRunning == false) {
         try {
           await require('../../dashboard/app.js')(_0x4d5048);
@@ -782,6 +815,7 @@ async function startBot(_0x3cad9e) {
           log.err("DASHBOARD", getText("login", "openDashboardError"), _0x33f940);
         }
       }
+
       logColor("#f5ab00", character);
       let _0x472e79 = 0x0;
       const _0x5a9173 = global.GoatBot.config.adminBot.map(_0x47eecf => String(_0x47eecf == null ? "" : _0x47eecf).trim()).filter(_0x47eecf => _0x47eecf !== "" && !isNaN(_0x47eecf));
@@ -793,25 +827,23 @@ async function startBot(_0x3cad9e) {
           log.master("ADMINBOT", '[' + ++_0x472e79 + "] " + _0x4db515);
         }
       }
+
       log.master("NOTIFICATION", (_0x4d48d2 || '').trim());
       log.master("SUCCESS", getText("login", "runBot"));
       log.master("LOAD TIME", '' + convertTime(Date.now() - global.GoatBot.startTime));
       logColor('#f5ab00', createLine());
       console.log("\x1b[1;33mCOPYRIGHT:\x1b[0m \x1b[1;36mProject GoatBot v2 created by ntkhang03 (https://github.com/ntkhang03), please do not sell this source code or claim it as your own. Thank you!\x1b[0m");
       logColor("#f5ab00", character);
+
       global.GoatBot.config.adminBot = _0x5a9173;
       writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 0x2));
       writeFileSync(global.client.dirConfigCommands, JSON.stringify(global.GoatBot.configCommands, null, 0x2));
-      const {
-        restartListenMqtt: _0x1c9406
-      } = global.GoatBot.config;
+
+      const { restartListenMqtt: _0x1c9406 } = global.GoatBot.config;
+
       async function _0x290401(_0x570bf7, _0xb100c2) {
         if (_0x570bf7) {
           global.responseUptimeCurrent = responseUptimeError;
-          // A blocked / invalidated session (login_blocked, account_inactive) is
-          // terminal until the operator supplies fresh cookies. Restarting here
-          // would re-authenticate with the same dead session and raise the
-          // account risk score, so report it once and stop instead of looping.
           const _blockReason = _0x570bf7 && _0x570bf7.reason;
           const _blockStr = String((_0x570bf7 && _0x570bf7.error) || _0x570bf7 || "");
           if (_blockReason === "login_blocked" || _blockReason === "checkpoint" || _0x570bf7.type === "account_inactive" || /login_blocked|account_inactive|checkpoint/i.test(_blockStr)) {
@@ -835,18 +867,13 @@ async function startBot(_0x3cad9e) {
             return;
           }
           if (_0x570bf7.error == "Connection refused: Server unavailable") {
-            // Transient network hiccup: Facebook's MQTT endpoint was briefly
-            // unreachable. This is NOT an auth failure — fca's autoReconnect
-            // already retries the socket. Restarting the whole bot here would
-            // re-login from the same IP on every blip, and that failed-auth
-            // burst is what escalates a temporary block into a suspension.
-            log.warn("LISTEN_MQTT", "Facebook MQTT endpoint unreachable (transient) — fca will reconnect, not restarting.");
+            log.warn("LISTEN_MQTT", "Facebook MQTT endpoint unreachable (transient) — dhoner-fca will reconnect, not restarting.");
             global.statusAccountBot = "good";
             return;
           }
           if (_0x570bf7.error == "Not logged in" || _0x570bf7.error == "Not logged in.") {
             const _safeErr2 = _0x570bf7 && typeof _0x570bf7 === 'object' ? { error: _0x570bf7.error || String(_0x570bf7) } : _0x570bf7;
-            log.err("NOT LOGGEG IN", getText("login", "notLoggedIn"), _safeErr2);
+            log.err("NOT LOGGED IN", getText("login", "notLoggedIn"), _safeErr2);
             global.responseUptimeCurrent = responseUptimeError;
             global.statusAccountBot = "can't login";
             if (!_0x54729a) {
@@ -864,9 +891,6 @@ async function startBot(_0x3cad9e) {
               });
               _0x54729a = true;
             }
-            // The session is dead until fresh cookies are supplied. Do NOT
-            // process.exit(2): index.js would restart and re-authenticate from
-            // the same IP, which is exactly what deepens the block.
             return;
           } else {
             if (_0x570bf7 == "Connection closed." || _0x570bf7 == "Connection closed by user.") {
@@ -889,6 +913,7 @@ async function startBot(_0x3cad9e) {
             }
           }
         }
+
         global.responseUptimeCurrent = responseUptimeSuccess;
         global.statusAccountBot = "good";
         const _0x40b7b6 = global.GoatBot.config.logEvents;
@@ -899,15 +924,12 @@ async function startBot(_0x3cad9e) {
           if (!global.GoatBot.config.whiteListMode.whiteListIds.includes(_0xb100c2.senderID) && !global.GoatBot.config.whiteListModeThread.whiteListThreadIds.includes(_0xb100c2.threadID) && !global.GoatBot.config.adminBot.includes(_0xb100c2.senderID)) {
             return;
           }
-        } else {
-          if (global.GoatBot.config.whiteListMode?.["enable"] == true && !global.GoatBot.config.whiteListMode.whiteListIds.includes(_0xb100c2.senderID) && !global.GoatBot.config.adminBot.includes(_0xb100c2.senderID)) {
-            return;
-          } else {
-            if (global.GoatBot.config.whiteListModeThread?.["enable"] == true && !global.GoatBot.config.whiteListModeThread.whiteListThreadIds.includes(_0xb100c2.threadID) && !global.GoatBot.config.adminBot.includes(_0xb100c2.senderID)) {
-              return;
-            }
-          }
+        } else if (global.GoatBot.config.whiteListMode?.["enable"] == true && !global.GoatBot.config.whiteListMode.whiteListIds.includes(_0xb100c2.senderID) && !global.GoatBot.config.adminBot.includes(_0xb100c2.senderID)) {
+          return;
+        } else if (global.GoatBot.config.whiteListModeThread?.["enable"] == true && !global.GoatBot.config.whiteListModeThread.whiteListThreadIds.includes(_0xb100c2.threadID) && !global.GoatBot.config.adminBot.includes(_0xb100c2.senderID)) {
+          return;
         }
+
         if (_0xb100c2.messageID && _0xb100c2.type == 'message') {
           if (storage5Message.includes(_0xb100c2.messageID)) {
             Object.keys(callbackListenTime).slice(0x0, -0x1).forEach(_0x44788e => {
@@ -920,6 +942,7 @@ async function startBot(_0x3cad9e) {
             storage5Message.shift();
           }
         }
+
         if (_0x40b7b6.disableAll === false && _0x40b7b6[_0xb100c2.type] !== false) {
           const _0x5897ff = [...(_0xb100c2.participantIDs || [])];
           if (_0xb100c2.participantIDs) {
@@ -930,6 +953,7 @@ async function startBot(_0x3cad9e) {
             _0xb100c2.participantIDs = _0x5897ff;
           }
         }
+
         if (_0xb100c2.senderID && _0xe3d6c8[_0xb100c2.senderID] || _0xb100c2.userID && _0xe3d6c8[_0xb100c2.userID]) {
           if (_0xb100c2.body && _0xb100c2.threadID) {
             const _0x2eaaf8 = getPrefix(_0xb100c2.threadID);
@@ -941,6 +965,7 @@ async function startBot(_0x3cad9e) {
             return;
           }
         }
+
         const _0x2d2b35 = require('../handler/handlerAction.js')(_0x4d5048, _0xedf862, _0x5c414a, _0x1f9059, _0x366d79, _0x84ef91, _0x3b31e7, _0x59866b, _0x2a1319);
         if (_0x70f374 === false) {
           _0x2d2b35(_0xb100c2);
@@ -948,6 +973,7 @@ async function startBot(_0x3cad9e) {
           return log.err('GBAN', getText("login", "youAreBanned"));
         }
       }
+
       function _0xb703d8(_0x43bbcd) {
         _0x43bbcd = randomString(0xa) + (_0x43bbcd || Date.now());
         callbackListenTime[_0x43bbcd] = _0x290401;
@@ -955,23 +981,19 @@ async function startBot(_0x3cad9e) {
           callbackListenTime[_0x43bbcd](_0x38429c, _0x5401e6);
         };
       }
+
       await stopListening();
       global.GoatBot.Listening = _0x4d5048.listenMqtt(_0xb703d8());
       global.GoatBot.callBackListen = _0x290401;
-      // The humanizer instance is created inside listenMqtt, so sync the
-      // current config onto it now (and after every listener restart below).
       applyHumanizerToApi(_0x4d5048, global.GoatBot.config);
-      // A reply or reaction has no prefix, so the humanizer needs GoatBot's
-      // own lookups to know whether an answer will follow.
       applyHumanizerDetectors(_0x4d5048);
+
       if (global.GoatBot.config.serverUptime.enable == true && !global.GoatBot.config.dashBoard?.['enable'] && !global.serverUptimeRunning) {
         const _0x155439 = require("http");
         const _0x14ff60 = require('express');
         const _0x32813a = _0x14ff60();
         const _0x4d8914 = _0x155439.createServer(_0x32813a);
-        const {
-          data: _0x212c37
-        } = await axios.get("https://raw.githubusercontent.com/ntkhang03/resources-goat-bot/master/homepage/home.html");
+        const { data: _0x212c37 } = await axios.get("https://raw.githubusercontent.com/ntkhang03/resources-goat-bot/master/homepage/home.html");
         const _0x3d2efa = global.GoatBot.config.dashBoard?.["port"] || !isNaN(global.GoatBot.config.serverUptime.port) && global.GoatBot.config.serverUptime.port || 0xbb9;
         _0x32813a.get('/', (_0x2217d9, _0x46d61e) => _0x46d61e.send(_0x212c37));
         _0x32813a.get("/uptime", global.responseUptimeCurrent);
@@ -991,6 +1013,7 @@ async function startBot(_0x3cad9e) {
           log.err("UPTIME", getText("login", 'openServerUptimeError'), _0x46d4d7);
         }
       }
+
       if (_0x1c9406.enable == true) {
         if (_0x1c9406.logNoti == true) {
           log.info("LISTEN_MQTT", getText("login", "restartListenMessage", convertTime(_0x1c9406.timeRestart, true)));
@@ -1007,8 +1030,6 @@ async function startBot(_0x3cad9e) {
             await sleep(0x3e8);
             global.GoatBot.Listening = _0x4d5048.listenMqtt(_0xb703d8());
             applyHumanizerToApi(_0x4d5048, global.GoatBot.config);
-            // A reply or reaction has no prefix, so the humanizer needs GoatBot's
-            // own lookups to know whether an answer will follow.
             applyHumanizerDetectors(_0x4d5048);
             log.info('LISTEN_MQTT', getText('login', 'restartListenMessage2'));
           } catch (_0x5e1259) {
@@ -1017,9 +1038,11 @@ async function startBot(_0x3cad9e) {
         }, _0x1c9406.timeRestart);
         global.intervalRestartListenMqtt = _0x4091cc;
       }
+
       require("../autoUptime.js");
     });
   })(_0x372cb5);
+
   if (global.GoatBot.config.autoReloginWhenChangeAccount) {
     setTimeout(function () {
       watch(dirAccount, async _0x23d48d => {
@@ -1033,5 +1056,6 @@ async function startBot(_0x3cad9e) {
     }, 0x2710);
   }
 }
+
 global.GoatBot.reLoginBot = startBot;
 startBot();
