@@ -81,7 +81,7 @@ function withNotice(data, text) {
 }
 
 function sendReplyable(api, event, message) {
-    const formattedMsg = typeof message === "string" ? { body: message, effect: "LOVE" } : { ...message, effect: "LOVE" };
+    const formattedMsg = typeof message === "string" ? { body: message, effect: "avatar_love" } : { ...message, effect: "avatar_love" };
     return api.sendMessage(formattedMsg, event.threadID, (error, info) => {
         if (info) {
             global.GoatBot.onReply.set(info.messageID, {
