@@ -10,16 +10,14 @@ const GIFS = [
   "https://files.catbox.moe/xjq0ea.gif"
 ];
 
-// Small Caps Font Converter
+// Small Caps Converter
 const smallCaps = (text = "") => {
   const map = {
-    a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ",
-    e: "ᴇ", f: "ғ", g: "ɢ", h: "ʜ",
-    i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ",
-    m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ",
-    q: "ǫ", r: "ʀ", s: "s", t: "ᴛ",
-    u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x",
-    y: "ʏ", z: "ᴢ"
+    a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ғ",
+    g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",
+    m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",
+    s:"s",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",
+    y:"ʏ",z:"ᴢ"
   };
 
   return String(text).replace(
@@ -32,12 +30,12 @@ module.exports = {
   config: {
     name: "help",
     aliases: ["menu", "commands"],
-    version: "12.0.0",
+    version: "16.0.0",
     author: "Sumon",
     countDown: 3,
     role: 0,
     shortDescription: "Show all bot commands",
-    longDescription: "Small Caps Stylish Help Menu with GIF",
+    longDescription: "Premium Small Caps Help Menu with Love Effect and GIF",
     category: "system",
     guide: "{pn}help [command name]"
   },
@@ -47,28 +45,28 @@ module.exports = {
     const prefix = global.GoatBot.config?.prefix || "-";
     const commands = global.GoatBot.commands;
 
-    if (!commands || commands.size === 0) {
+    if (!commands || !commands.size) {
       return api.sendMessage(
         "❌ ɴᴏ ᴄᴏᴍᴍᴀɴᴅs ғᴏᴜɴᴅ.",
         threadID
       );
     }
 
-    // Remove fork command
-    const commandList = Array.from(commands.values()).filter(cmd => {
+    // Filter commands
+    const commandList = [...commands.values()].filter(cmd => {
       const config = cmd.config || {};
 
       return (
         config.name?.toLowerCase() !== "fork" &&
         !(config.aliases || []).some(
-          alias => alias.toLowerCase() === "fork"
+          alias => String(alias).toLowerCase() === "fork"
         )
       );
     });
 
     const requested = args[0]?.toLowerCase();
 
-    // Specific command information
+    // Individual command details
     if (requested) {
       const cmd = commandList.find(command => {
         const config = command.config || {};
@@ -76,7 +74,7 @@ module.exports = {
         return (
           config.name?.toLowerCase() === requested ||
           (config.aliases || []).some(
-            alias => alias.toLowerCase() === requested
+            alias => String(alias).toLowerCase() === requested
           )
         );
       });
@@ -135,7 +133,7 @@ module.exports = {
     const totalCommands = commandList.length;
     const totalCategories = Object.keys(categories).length;
 
-    // Main Help Menu
+    // Main Help Header
     let menu = `
 ╭━━━━━━━━━━━━━━━━━━━━╮
        ✦ ʜᴇʟᴘ ᴍᴇɴᴜ ✦
@@ -152,20 +150,23 @@ module.exports = {
 │ ✦ ᴘʀᴇғɪx: ${prefix}
 │ ✦ ᴅᴇᴠᴇʟᴏᴘᴇʀ: sᴜᴍᴏɴ
 ╰━━━━━━━━━━━━━━━━━━━━╯
-
 `;
 
-    // Category and command names in Small Caps
+    // Three commands per row
     for (const category of Object.keys(categories).sort()) {
       const list = categories[category].sort();
 
       menu += `\n╭────『 ${smallCaps(category)} 』\n`;
 
-      for (let i = 0; i < list.length; i++) {
-        menu += `│ ${i + 1}. ${smallCaps(list[i])}\n`;
+      for (let i = 0; i < list.length; i += 3) {
+        const row = list.slice(i, i + 3);
+
+        menu += "│ " + row.map((name, index) => {
+          return `${i + index + 1}. ${smallCaps(name)}`;
+        }).join("  │  ") + "\n";
       }
 
-      menu += `╰──────────────────\n`;
+      menu += "╰──────────────────\n";
     }
 
     // Footer
@@ -180,7 +181,7 @@ module.exports = {
 ╰━━━━━━━━━━━━━━━━━━━━╯
 `;
 
-    // Random GIF
+    // Random GIF selection
     const gifURL = GIFS[
       Math.floor(Math.random() * GIFS.length)
     ];
@@ -188,7 +189,7 @@ module.exports = {
     const cacheDir = path.join(__dirname, "cache");
     const gifPath = path.join(
       cacheDir,
-      `help_${Date.now()}.gif`
+      `help_${Date.now()}_${Math.random().toString(36).slice(2)}.gif`
     );
 
     try {
@@ -196,7 +197,8 @@ module.exports = {
 
       const response = await axios.get(gifURL, {
         responseType: "arraybuffer",
-        timeout: 30000,
+        timeout: 20000,
+        maxContentLength: 15 * 1024 * 1024,
         headers: {
           "User-Agent": "Mozilla/5.0"
         }
@@ -204,27 +206,36 @@ module.exports = {
 
       await fs.writeFile(gifPath, response.data);
 
-      // Send menu and GIF together
+      // Send Help + GIF + Love Effect
       api.sendMessage(
         {
           body: menu,
-          attachment: fs.createReadStream(gifPath)
+          attachment: fs.createReadStream(gifPath),
+          effect: "love"
         },
         threadID,
-        err => {
+        async err => {
           if (err) {
-            console.error("Help sending error:", err);
+            console.error("Help send error:", err);
           }
 
-          fs.remove(gifPath).catch(() => {});
+          await fs.remove(gifPath).catch(() => {});
         }
       );
 
     } catch (error) {
       console.error("Help GIF error:", error.message);
 
-      // Fallback: send menu without GIF
-      api.sendMessage(menu, threadID);
+      await fs.remove(gifPath).catch(() => {});
+
+      // Fallback: Text + Love Effect
+      return api.sendMessage(
+        {
+          body: menu,
+          effect: "love"
+        },
+        threadID
+      );
     }
   }
 };
