@@ -1,14 +1,14 @@
 {
   "name": "goatbot-pro",
   "version": "7.1.0",
-  "description": "Enhanced Facebook Messenger bot framework, forked and modified by EryXenX from Goat Bot V2 (originally by NTKhang).",
+  "description": "Enhanced Facebook Messenger bot framework powered by Dhoner FCA.",
   "main": "index.js",
   "engines": {
     "node": "20.x",
     "npm": ">=7.0.0"
   },
   "dependencies": {
-    "@eryxenxdev/fca-v2": "^1.0.9",
+    "dhoner-fca": "^1.1.0",
     "axios": "^1.4.0",
     "bcrypt": "^5.0.1",
     "body-parser": "^1.20.1",
@@ -23,7 +23,6 @@
     "express-rate-limit": "^6.5.2",
     "express-session": "^1.17.3",
     "form-data": "^4.0.0",
-    "fs": "^0.0.1-security",
     "fs-extra": "^11.1.0",
     "googleapis": "^100.0.0",
     "gradient-string": "^2.0.2",
@@ -36,17 +35,14 @@
     "node-cron": "^3.0.2",
     "nodemailer": "^6.7.5",
     "ora": "^5.4.1",
-    "os": "^0.1.2",
     "passport": "^0.6.0",
     "passport-local": "^1.0.0",
-    "path": "^0.12.7",
     "qrcode": "^1.5.4",
     "qrcode-reader": "^1.0.4",
     "qs": "^6.11.0",
     "request": "^2.88.2",
     "searchitunes": "^2.5.4",
     "sequelize": "^6.19.0",
-    "socket.io": "^4.5.1",
     "sqlite3": "^5.0.5",
     "totp-generator": "^0.0.13",
     "yt-search": "^2.13.1"
@@ -56,17 +52,13 @@
     "dev": "NODE_ENV=development node index.js",
     "prod": "NODE_ENV=production node index.js"
   },
-  "author": "NTKhang",
+  "author": "Sumon",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ntkhang03/Goat-Bot-V2.git"
-  },
-  "keywords": [],
-  "bugs": {
-    "url": "https://github.com/ntkhang03/Goat-Bot-V2/issues"
-  },
-  "homepage": "https://github.com/ntkhang03/Goat-Bot-V2#readme",
+  "keywords": [
+    "goatbot",
+    "messenger-bot",
+    "dhoner-fca"
+  ],
   "allowScripts": {
     "bcrypt": true,
     "canvas": true,
