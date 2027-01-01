@@ -6,7 +6,8 @@ const path = require("path");
 const readline = require("readline");
 const fs = require("fs-extra");
 const toptp = require("totp-generator");
-const login = typeof defaultRequire === "function" ? defaultRequire("dhoner-fca") : require("dhoner-fca");
+const _fca = typeof defaultRequire === "function" ? defaultRequire("dhoner-fca") : require("dhoner-fca");
+const login = typeof _fca === "function" ? _fca : (_fca?.login || _fca?.default);
 const qr = new (require("qrcode-reader"))();
 const Canvas = require("canvas");
 
@@ -574,6 +575,11 @@ async function startBot() {
     }
   })();
   log.info("FCA", `dhoner-fca v${fcaVersion}`);
+
+  if (typeof login !== "function") {
+    log.err("FCA", "dhoner-fca did not export a valid login function! Exported:", _fca);
+    return;
+  }
 
   let appState;
   const accountPath = path.join(process.cwd(), "account.txt");
